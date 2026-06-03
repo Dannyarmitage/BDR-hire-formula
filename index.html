@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDR Hire Proposal — Partnerships Team</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: #f5f4f0;
+    color: #1a1a18;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* Header */
+  .doc-header {
+    border-bottom: 1.5px solid #1a1a18;
+    padding-bottom: 24px;
+    margin-bottom: 40px;
+  }
+  .doc-header .eyebrow {
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #6b6b66;
+    margin-bottom: 8px;
+  }
+  .doc-header h1 {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .doc-header .subtitle {
+    font-size: 15px;
+    color: #6b6b66;
+  }
+  .doc-header .meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #6b6b66;
+  }
+  .doc-header .meta span strong { color: #1a1a18; font-weight: 500; }
+
+  /* Sections */
+  .doc-section { margin-bottom: 40px; }
+  .doc-section h2 {
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #6b6b66;
+    font-weight: 500;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid #d8d6ce;
+  }
+
+  /* Prose */
+  .prose { font-size: 15px; line-height: 1.75; color: #2c2c2a; }
+  .prose p + p { margin-top: 12px; }
+
+  /* Inputs panel */
+  .inputs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .field label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b6b66;
+  }
+  .field input {
+    background: #fff;
+    border: 1px solid #c8c6be;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 15px;
+    color: #1a1a18;
+    font-family: inherit;
+    transition: border-color .15s;
+    width: 100%;
+  }
+  .field input:focus {
+    outline: none;
+    border-color: #1a1a18;
+  }
+
+  /* Fixed rate note */
+  .fixed-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #eeecea;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #6b6b66;
+    margin-bottom: 12px;
+  }
+  .fixed-note strong { color: #1a1a18; }
+
+  /* Funnel */
+  .funnel-table { width: 100%; border-collapse: collapse; }
+  .funnel-table td { padding: 7px 0; vertical-align: middle; }
+  .funnel-table .stage { font-size: 13px; color: #6b6b66; width: 140px; }
+  .funnel-table .bar-cell { padding: 0 12px; }
+  .bar-wrap { background: #e8e6de; border-radius: 4px; height: 18px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width .4s ease; }
+  .funnel-table .count { font-size: 14px; font-weight: 500; text-align: right; width: 80px; }
+  .funnel-table .conv { font-size: 11px; color: #9b9b96; width: 70px; text-align: right; }
+  .funnel-arrow { text-align: center; color: #c8c6be; font-size: 13px; line-height: 1; padding: 2px 0; }
+
+  /* Metric cards */
+  .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .metric-card {
+    background: #fff;
+    border: 0.5px solid #d8d6ce;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .metric-card .m-label { font-size: 12px; color: #6b6b66; margin-bottom: 6px; }
+  .metric-card .m-value { font-size: 26px; font-weight: 600; color: #1a1a18; line-height: 1; }
+  .metric-card .m-sub { font-size: 11px; color: #9b9b96; margin-top: 4px; }
+
+  /* Highlight cards */
+  .highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .highlight-card {
+    background: #1a1a18;
+    border-radius: 10px;
+    padding: 16px;
+    color: #fff;
+  }
+  .highlight-card .h-label { font-size: 12px; color: #9b9b96; margin-bottom: 6px; }
+  .highlight-card .h-value { font-size: 26px; font-weight: 600; line-height: 1; }
+  .highlight-card .h-sub { font-size: 11px; color: #6b6b66; margin-top: 4px; }
+
+  /* Time cards */
+  .time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .time-card {
+    background: #f0eeea;
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .time-card .t-label { font-size: 11px; color: #6b6b66; margin-bottom: 4px; }
+  .time-card .t-value { font-size: 22px; font-weight: 600; color: #1a1a18; }
+  .time-card .t-sub { font-size: 11px; color: #9b9b96; margin-top: 2px; }
+
+  /* Chart */
+  .chart-wrap { position: relative; width: 100%; height: 220px; }
+
+  /* Summary table */
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .summary-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b6b66;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    border-bottom: 0.5px solid #d8d6ce;
+    padding: 8px 0;
+  }
+  .summary-table td {
+    padding: 9px 0;
+    border-bottom: 0.5px solid #eeece8;
+    color: #2c2c2a;
+    vertical-align: middle;
+  }
+  .summary-table td:last-child { text-align: right; font-weight: 500; }
+  .summary-table tr:last-child td { border-bottom: none; }
+
+  /* Footer */
+  .doc-footer {
+    border-top: 0.5px solid #d8d6ce;
+    margin-top: 60px;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #9b9b96;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { padding: 32px; }
+    .field input { border-color: #999; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="doc-header">
+    <p class="eyebrow">Business case &amp; ROI model</p>
+    <h1>Proposal: Hiring a Business Development Representative</h1>
+    <p class="subtitle">Partnerships Team — projected pipeline and revenue impact</p>
+    <div class="meta">
+      <span><strong>Prepared by</strong> Partnerships Team</span>
+      <span><strong>Date</strong> <span id="doc-date"></span></span>
+      <span><strong>Status</strong> Draft for review</span>
+    </div>
+  </div>
+
+  <!-- Context -->
+  <div class="doc-section">
+    <h2>Overview</h2>
+    <div class="prose">
+      <p>This document sets out the commercial case for adding a Business Development Representative (BDR) to the Partnerships team. The model below is fully interactive — adjust the inputs to reflect your actual data volumes and conversion assumptions, and the projections will update in real time.</p>
+      <p>A BDR dedicated to partnerships outbound would systematically work through our contact data at a cadence of <strong id="cpd-inline">30</strong> calls per day, converting activity into qualified meetings, pipeline, and ultimately closed revenue. The model captures each stage of that funnel.</p>
+    </div>
+  </div>
+
+  <!-- Inputs -->
+  <div class="doc-section">
+    <h2>Model inputs — edit to customise</h2>
+    <div class="fixed-note">
+      &#9432;&nbsp; <span>Calls per day is fixed at <strong>30</strong> — a standard BDR daily target.</span>
+    </div>
+    <div class="inputs-grid">
+      <div class="field">
+        <label>Total data to call (contacts)</label>
+        <input type="number" id="data" value="5000" min="1">
+      </div>
+      <div class="field">
+        <label>Connect rate (% of calls that reach a person)</label>
+        <input type="number" id="connect" value="15" min="0.1" max="100" step="0.5">
+      </div>
+      <div class="field">
+        <label>SQL rate (% of connects that book a meeting)</label>
+        <input type="number" id="sql" value="20" min="0.1" max="100" step="0.5">
+      </div>
+      <div class="field">
+        <label>SQO rate (% of SQLs that attend / sit the meeting)</label>
+        <input type="number" id="sqo" value="75" min="0.1" max="100" step="0.5">
+      </div>
+      <div class="field">
+        <label>Close rate (% of SQOs → closed won)</label>
+        <input type="number" id="close" value="25" min="0.1" max="100" step="0.5">
+      </div>
+      <div class="field">
+        <label>Average deal value (£)</label>
+        <input type="number" id="acv" value="15000" min="1">
+      </div>
+    </div>
+  </div>
+
+  <!-- Funnel -->
+  <div class="doc-section">
+    <h2>Conversion funnel</h2>
+    <table class="funnel-table" id="funnel-table" aria-label="BDR conversion funnel stages">
+      <tbody id="funnel-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Projected output -->
+  <div class="doc-section">
+    <h2>Projected output</h2>
+    <div class="metrics-grid" id="metrics-grid"></div>
+    <div class="highlight-grid" id="highlight-grid"></div>
+  </div>
+
+  <!-- Working time -->
+  <div class="doc-section">
+    <h2>Working time to complete dataset</h2>
+    <div class="time-grid" id="time-grid"></div>
+  </div>
+
+  <!-- Chart -->
+  <div class="doc-section">
+    <h2>Monthly run rate — SQLs and SQOs</h2>
+    <div class="chart-wrap">
+      <canvas id="rateChart" role="img" aria-label="Monthly pipeline run rate showing SQLs and SQOs generated per month"></canvas>
+    </div>
+  </div>
+
+  <!-- Summary table -->
+  <div class="doc-section">
+    <h2>Full summary</h2>
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody id="summary-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <div class="doc-footer">
+    <span>BDR Hire Proposal — Partnerships Team</span>
+    <span>Figures are projections based on inputs above. Actual results may vary.</span>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  // Date
+  document.getElementById('doc-date').textContent = new Date().toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'});
+
+  const CPD = 30;
+  let rateChart = null;
+
+  function fmt(n) { return Math.round(n).toLocaleString('en-GB'); }
+  function fmtC(n) { return '£' + Math.round(n).toLocaleString('en-GB'); }
+  function pct(n) { return n.toFixed(1) + '%'; }
+
+  const FUNNEL_COLORS = ['#185FA5','#1D9E75','#534AB7','#D85A30','#639922'];
+
+  function calc() {
+    const data    = +document.getElementById('data').value    || 0;
+    const connect = (+document.getElementById('connect').value || 0) / 100;
+    const sqlR    = (+document.getElementById('sql').value    || 0) / 100;
+    const sqoR    = (+document.getElementById('sqo').value    || 0) / 100;
+    const closeR  = (+document.getElementById('close').value  || 0) / 100;
+    const acv     = +document.getElementById('acv').value     || 0;
+
+    const connects = data * connect;
+    const sqls     = connects * sqlR;
+    const sqos     = sqls * sqoR;
+    const won      = sqos * closeR;
+
+    const days    = data / CPD;
+    const weeks   = days / 5;
+    const months  = days / 21;
+
+    const closedRev     = won * acv;
+    const activePipeline = sqos * acv;
+    const sqlsPerMonth  = sqls / (months || 1);
+    const sqosPerMonth  = sqos / (months || 1);
+
+    document.getElementById('cpd-inline').textContent = CPD;
+
+    // Funnel
+    const steps = [
+      { label: 'Contacts called', val: data,     conv: null,             color: FUNNEL_COLORS[0] },
+      { label: 'Connects',        val: connects,  conv: connect,          color: FUNNEL_COLORS[1] },
+      { label: 'SQLs (booked)',   val: sqls,      conv: connect * sqlR,   color: FUNNEL_COLORS[2] },
+      { label: 'SQOs (sat)',      val: sqos,      conv: connect*sqlR*sqoR,color: FUNNEL_COLORS[3] },
+      { label: 'Closed won',      val: won,       conv: connect*sqlR*sqoR*closeR, color: FUNNEL_COLORS[4] },
+    ];
+    const maxVal = data || 1;
+    let fHtml = '';
+    steps.forEach((s, i) => {
+      const w = Math.min(100, (s.val / maxVal) * 100);
+      fHtml += `<tr>
+        <td class="stage">${s.label}</td>
+        <td class="bar-cell"><div class="bar-wrap"><div class="bar-fill" style="width:${w.toFixed(1)}%;background:${s.color}"></div></div></td>
+        <td class="count">${fmt(s.val)}</td>
+        <td class="conv">${s.conv !== null ? pct(s.conv * 100) + ' of total' : ''}</td>
+      </tr>`;
+      if (i < steps.length - 1) {
+        fHtml += `<tr><td colspan="4" class="funnel-arrow">↓</td></tr>`;
+      }
+    });
+    document.getElementById('funnel-body').innerHTML = fHtml;
+
+    // Metrics
+    document.getElementById('metrics-grid').innerHTML = `
+      <div class="metric-card"><p class="m-label">Total connects</p><p class="m-value">${fmt(connects)}</p><p class="m-sub">${pct(connect*100)} connect rate</p></div>
+      <div class="metric-card"><p class="m-label">SQLs (meetings booked)</p><p class="m-value">${fmt(sqls)}</p><p class="m-sub">${pct(sqlR*100)} of connects</p></div>
+      <div class="metric-card"><p class="m-label">SQOs (meetings sat)</p><p class="m-value">${fmt(sqos)}</p><p class="m-sub">${pct(sqoR*100)} show rate</p></div>
+    `;
+
+    document.getElementById('highlight-grid').innerHTML = `
+      <div class="highlight-card"><p class="h-label">Closed won deals</p><p class="h-value">${fmt(won)}</p><p class="h-sub">${pct(closeR*100)} close rate</p></div>
+      <div class="highlight-card"><p class="h-label">Closed won revenue</p><p class="h-value">${fmtC(closedRev)}</p><p class="h-sub">at ${fmtC(acv)} avg deal</p></div>
+      <div class="highlight-card"><p class="h-label">Active pipeline value</p><p class="h-value">${fmtC(activePipeline)}</p><p class="h-sub">SQOs × avg deal value</p></div>
+    `;
+
+    // Time
+    document.getElementById('time-grid').innerHTML = `
+      <div class="time-card"><p class="t-label">Working days</p><p class="t-value">${fmt(days)}</p><p class="t-sub">at ${CPD} calls/day</p></div>
+      <div class="time-card"><p class="t-label">Working weeks</p><p class="t-value">${weeks.toFixed(1)}</p><p class="t-sub">5 days/week</p></div>
+      <div class="time-card"><p class="t-label">Working months</p><p class="t-value">${months.toFixed(1)}</p><p class="t-sub">~21 days/month</p></div>
+      <div class="time-card"><p class="t-label">SQLs per month</p><p class="t-value">${sqlsPerMonth.toFixed(1)}</p><p class="t-sub">avg run rate</p></div>
+    `;
+
+    // Chart — monthly run rate over the dataset duration
+    const totalMonths = Math.max(1, Math.round(months));
+    const labels = Array.from({length: totalMonths}, (_, i) => 'Month ' + (i + 1));
+    const sqlData  = labels.map(() => Math.round(sqlsPerMonth));
+    const sqoData  = labels.map(() => Math.round(sqosPerMonth));
+
+    if (rateChart) {
+      rateChart.data.labels = labels;
+      rateChart.data.datasets[0].data = sqlData;
+      rateChart.data.datasets[1].data = sqoData;
+      rateChart.update();
+    } else {
+      rateChart = new Chart(document.getElementById('rateChart'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'SQLs (booked)', data: sqlData, backgroundColor: '#534AB7', borderRadius: 4 },
+            { label: 'SQOs (sat)',    data: sqoData,  backgroundColor: '#D85A30', borderRadius: 4 },
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: true, position: 'top', labels: { boxWidth: 12, font: { size: 12 } } },
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 12, font: { size: 11 } } },
+            y: { beginAtZero: true, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // Summary table
+    const rows = [
+      ['Data to call (contacts)',    fmt(data)],
+      ['Calls per day',              fmt(CPD)],
+      ['Days to work dataset',       fmt(days)],
+      ['Weeks to work dataset',      weeks.toFixed(1)],
+      ['Months to work dataset',     months.toFixed(1)],
+      ['Connect rate',               pct(connect * 100)],
+      ['Total connects',             fmt(connects)],
+      ['SQL rate (of connects)',      pct(sqlR * 100)],
+      ['Total SQLs (meetings booked)', fmt(sqls)],
+      ['SQLs per month',             sqlsPerMonth.toFixed(1)],
+      ['SQO rate (show rate)',       pct(sqoR * 100)],
+      ['Total SQOs (meetings sat)',  fmt(sqos)],
+      ['SQOs per month',             sqosPerMonth.toFixed(1)],
+      ['Close rate',                 pct(closeR * 100)],
+      ['Closed won deals',           fmt(won)],
+      ['Average deal value',         fmtC(acv)],
+      ['Total closed won revenue',   fmtC(closedRev)],
+      ['Active pipeline value',      fmtC(activePipeline)],
+    ];
+    document.getElementById('summary-body').innerHTML = rows.map(([k,v]) =>
+      `<tr><td>${k}</td><td>${v}</td></tr>`
+    ).join('');
+  }
+
+  ['data','connect','sql','sqo','close','acv'].forEach(id =>
+    document.getElementById(id).addEventListener('input', calc)
+  );
+
+  calc();
+</script>
+</body>
+</html>
